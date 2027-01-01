@@ -6,6 +6,8 @@ A free Claude skill that takes a generic, AI-made page and gives it a real desig
 
 Left: a typical generated landing page, score 6 of 100. Right: after both steps, score 99. The copy is the same, apart from two small section labels that were removed and a sample rota that was added. Open [before.html](examples/saas/before.html) and [after.html](examples/saas/after.html) to compare.
 
+**Step-by-step guide:** [How to fix a website that looks AI-made](https://sitedigicraft.com/blog/fix-ai-slop-web-design)
+
 ## Install
 
 In Claude Code:
