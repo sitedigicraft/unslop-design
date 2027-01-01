@@ -1,0 +1,11 @@
+{
+  "name": "unslop-design",
+  "displayName": "Unslop Design",
+  "version": "1.0.0",
+  "description": "Fix AI-looking web design. Rewrites a page onto one design system (type scale, global colour scheme, spacing, contrast), works with HTML, Tailwind, React and Elementor, and measures before and after.",
+  "author": { "name": "SiteDigiCraft", "url": "https://sitedigicraft.com" },
+  "homepage": "https://github.com/sitedigicraft/unslop-design",
+  "repository": "https://github.com/sitedigicraft/unslop-design",
+  "license": "MIT",
+  "keywords": ["unslop", "ai-slop", "web-design", "design-system", "design-tokens", "typography", "color-scheme", "tailwind", "elementor", "accessibility", "claude-skill"]
+}

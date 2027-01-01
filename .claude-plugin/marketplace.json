@@ -1,0 +1,6 @@
+{
+  "name": "sitedigicraft-unslop-design",
+  "description": "Design clean-up skill for Claude by SiteDigiCraft.",
+  "owner": { "name": "SiteDigiCraft", "url": "https://sitedigicraft.com" },
+  "plugins": [{ "name": "unslop-design", "source": "./", "description": "Fix AI-looking web design: one type scale, global colours and spacing, with a measured before and after." }]
+}
