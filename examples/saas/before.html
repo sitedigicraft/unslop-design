@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FlowDesk | Team scheduling</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#667eea;--secondary:#764ba2;--dark:#1a202c;--gray:#718096}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:var(--dark);line-height:1.6;background:#fff}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10;box-shadow:0 2px 20px rgba(0,0,0,.05)}
+.logo{font-family:'Poppins';font-size:1.45rem;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+nav ul{display:flex;gap:30px;list-style:none}nav a{color:var(--gray);text-decoration:none;font-size:.95rem;font-weight:500}
+.btn{display:inline-block;padding:14px 32px;border-radius:50px;font-weight:600;font-size:1.05rem;text-decoration:none;transition:all .3s ease;border:none;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;box-shadow:0 10px 30px rgba(102,126,234,.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(102,126,234,.5)}
+.btn-ghost{background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.3)}
+.hero{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;text-align:center;padding:110px 20px 130px}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:7px 18px;border-radius:50px;font-size:.82rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:26px}
+.hero h1{font-family:'Poppins';font-size:3.9rem;line-height:1.2;margin-bottom:22px;font-weight:800}
+.hero p{font-size:1.28rem;opacity:.9;max-width:680px;margin:0 auto 42px}
+.hero .actions{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;padding:70px 20px;text-align:center}
+.stat-number{font-size:3.1rem;font-weight:800;background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{color:#a0aec0;font-size:.92rem}
+.features{background:#f7fafc;padding:100px 20px}
+.section-label{text-align:center;color:#667eea;font-size:.85rem;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.section-title{text-align:center;font-family:'Poppins';font-size:2.6rem;margin:10px 0 18px}
+.section-sub{text-align:center;color:#718096;font-size:1.15rem;max-width:640px;margin:0 auto 65px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.card{background:#fff;padding:38px 34px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.08);transition:all .3s;border-left:4px solid #667eea}
+.card:hover{transform:translateY(-10px);box-shadow:0 20px 60px rgba(102,126,234,.25)}
+.icon{width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:1.75rem;margin-bottom:22px}
+.card h4{font-size:1.32rem;margin-bottom:11px}.card p{color:#718096;font-size:.98rem}
+.pricing{padding:100px 20px}.price-card{border:1px solid #e2e8f0;border-radius:24px;padding:42px 36px;text-align:center}
+.price-card.popular{border:2px solid #764ba2;box-shadow:0 20px 50px rgba(118,75,162,.2)}
+.price{font-size:2.9rem;font-weight:800;margin:14px 0}.price span{font-size:1rem;color:#a0aec0;font-weight:400}
+.price-card li{list-style:none;padding:9px 0;color:#4a5568;font-size:.97rem}
+.cta{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);color:#fff;text-align:center;padding:90px 20px}
+.cta h2{font-family:'Poppins';font-size:2.7rem;margin-bottom:16px}.cta p{font-size:1.2rem;margin-bottom:34px}
+footer{background:#1a202c;color:#a0aec0;padding:55px 20px 28px;font-size:.9rem;text-align:center}footer a{color:#cbd5e0;margin:0 13px;text-decoration:none}
+.float{animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px)}}
+@media(max-width:768px){nav ul{display:none}.hero h1{font-size:2.4rem}.grid,.stats{grid-template-columns:1fr}.section-title{font-size:2rem}}
+</style></head><body>
+<nav><div class="logo">FlowDesk</div><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li></ul><a class="btn btn-primary" href="#contact" style="padding:10px 24px;font-size:.9rem">Start free</a></nav>
+<section class="hero"><span class="badge float">✨ New: shift swaps</span><h1>Plan your team's week in ten minutes</h1><p>FlowDesk puts shifts, leave and swaps on one calendar, so nobody has to scroll through a chat to find out when they work.</p><div class="actions"><a class="btn btn-primary" href="#contact">Start free</a><a class="btn btn-ghost" href="#features">See how it works</a></div></section>
+<section class="stats container"><div><div class="stat-number">10 min</div><div class="stat-label">to plan a week</div></div><div><div class="stat-number">1</div><div class="stat-label">calendar for everyone</div></div><div><div class="stat-number">0</div><div class="stat-label">spreadsheets to merge</div></div></section>
+<section class="features" id="features"><div class="container"><div class="section-label">Features</div><h2 class="section-title">What your team gets</h2><p class="section-sub">Three things that used to live in three places: the rota, the leave requests and the messages about who can cover Friday.</p><div class="grid">
+<div class="card"><div class="icon">📅</div><h4>Drag and drop rota</h4><p>Move a shift and the person gets a message. Clashes with leave turn red before you publish the week.</p></div>
+<div class="card"><div class="icon">🔔</div><h4>Swap requests</h4><p>Staff offer a shift, a colleague takes it, you approve it. The calendar updates itself.</p></div>
+<div class="card"><div class="icon">📊</div><h4>Hours for payroll</h4><p>Export the hours worked per person as a spreadsheet at the end of the month.</p></div></div></div></section>
+<section class="pricing" id="pricing"><div class="container"><div class="section-label">Pricing</div><h2 class="section-title">Simple pricing</h2><p class="section-sub">Pay per location, not per person. Cancel in the settings page whenever you want.</p><div class="grid">
+<div class="price-card"><h4>Starter</h4><div class="price">$0<span>/month</span></div><ul><li>1 location</li><li>Up to 8 people</li><li>Email support</li></ul><a class="btn btn-primary" href="#contact">Choose Starter</a></div>
+<div class="price-card popular"><h4>Team</h4><div class="price">$19<span>/month</span></div><ul><li>3 locations</li><li>Unlimited people</li><li>Payroll export</li></ul><a class="btn btn-primary" href="#contact">Choose Team</a></div>
+<div class="price-card"><h4>Chain</h4><div class="price">$59<span>/month</span></div><ul><li>10 locations</li><li>Unlimited people</li><li>Phone support</li></ul><a class="btn btn-primary" href="#contact">Choose Chain</a></div></div></div></section>
+<section class="cta" id="contact"><div class="container"><h2>Plan next week now</h2><p>Free for one location. No card needed.</p><a class="btn btn-ghost" href="#contact">Create an account</a></div></section>
+<footer><p style="margin-bottom:15px"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></p><p>© 2027 FlowDesk. A made-up product for this example.</p></footer>
+</body></html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<style id="unslop-base">
+/* Base rules have zero specificity, so any rule of your own wins. */
+:where(body) { font-family: var(--font-body); font-size: var(--text-base); line-height: var(--lh-base); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+:where(h1, h2, h3, h4, h5, h6) { font-family: var(--font-heading); font-weight: var(--weight-heading); text-wrap: balance; }
+:where(h1) { font-size: var(--text-4xl); line-height: var(--lh-4xl); letter-spacing: var(--ls-4xl); }
+:where(h2) { font-size: var(--text-3xl); line-height: var(--lh-3xl); letter-spacing: var(--ls-3xl); }
+:where(h3) { font-size: var(--text-2xl); line-height: var(--lh-2xl); letter-spacing: var(--ls-2xl); }
+:where(h4) { font-size: var(--text-xl); line-height: var(--lh-xl); letter-spacing: var(--ls-xl); }
+:where(h5) { font-size: var(--text-lg); line-height: var(--lh-lg); letter-spacing: var(--ls-lg); }
+:where(h6) { font-size: var(--text-base); line-height: var(--lh-base); letter-spacing: var(--ls-base); }
+:where(button, input, select, textarea) { font: inherit; }
+:where(p, li) { text-wrap: pretty; }
+:where(article, .prose) :where(p, ul, ol) { max-width: var(--measure); }
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.u-icon { width: 1em; height: 1em; }
+</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FlowDesk | Team scheduling</title>
+<style>
+:root {
+  --page-primary: var(--primary);
+  --secondary: var(--primary);
+  --dark: var(--text);
+  --gray: var(--text-muted);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: var(--font-body);
+  color: var(--dark);
+  line-height: 1.6;
+  background: var(--surface);
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-16);
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-16) var(--space-32);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow-1);
+}
+.logo {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-heading);
+  color: var(--link);
+  line-height: var(--lh-xl);
+  letter-spacing: var(--ls-xl);
+}
+nav ul {
+  display: flex;
+  gap: var(--space-32);
+  list-style: none;
+}
+nav a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.btn {
+  display: inline-block;
+  padding: var(--space-12) var(--space-32);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--text-base);
+  text-decoration: none;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--neutral-50);
+  box-shadow: none;
+}
+.btn-primary:hover {
+  box-shadow: none;
+}
+.btn-ghost {
+  background: color-mix(in srgb, var(--surface) 20%, transparent);
+  color: var(--neutral-50);
+  border: 2px solid color-mix(in srgb, var(--border) 30%, transparent);
+}
+.hero {
+  background: var(--primary);
+  color: var(--neutral-50);
+  text-align: center;
+  padding: var(--space-section) var(--space-16) var(--space-section);
+}
+.badge {
+  display: inline-block;
+  background: color-mix(in srgb, var(--surface) 20%, transparent);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-24);
+}
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-5xl);
+  line-height: var(--lh-5xl);
+  margin-bottom: var(--space-24);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--ls-5xl);
+}
+.hero p {
+  font-size: var(--text-xl);
+  opacity: .9;
+  max-width: 680px;
+  margin: 0 auto var(--space-48);
+  line-height: var(--lh-xl);
+  letter-spacing: var(--ls-xl);
+}
+.hero .actions {
+  display: flex;
+  gap: var(--space-16);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: var(--space-32);
+  padding: var(--space-64) var(--space-16);
+  text-align: center;
+}
+.stat-number {
+  font-size: var(--text-5xl);
+  font-weight: var(--weight-heading);
+  color: var(--link);
+  line-height: var(--lh-5xl);
+  letter-spacing: var(--ls-5xl);
+}
+.stat-label {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.features {
+  background: var(--bg);
+  padding: var(--space-section) var(--space-16);
+}
+.section-label {
+  text-align: center;
+  color: var(--link);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.section-title {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  margin: var(--space-8) 0 var(--space-16);
+  line-height: var(--lh-4xl);
+  letter-spacing: var(--ls-4xl);
+}
+.section-sub {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  max-width: 640px;
+  margin: 0 auto var(--space-section);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: var(--space-32);
+}
+.card {
+  background: var(--surface);
+  padding: var(--space-32) var(--space-32);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  border: 1px solid var(--border);
+}
+.card:hover {
+  box-shadow: var(--shadow-2);
+}
+.icon {
+  width: 62px;
+  height: 62px;
+  border-radius: var(--radius-lg);
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: var(--space-24);
+  color: var(--on-primary);
+}
+.card h3 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-12);
+  line-height: var(--lh-xl);
+  letter-spacing: var(--ls-xl);
+}
+.card p {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.pricing {
+  padding: var(--space-section) var(--space-16);
+}
+.price-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-48) var(--space-32);
+  text-align: center;
+}
+.price-card.popular {
+  border: 2px solid var(--primary);
+  box-shadow: var(--shadow-2);
+}
+.price {
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-heading);
+  margin: var(--space-12) 0;
+  line-height: var(--lh-4xl);
+  letter-spacing: var(--ls-4xl);
+}
+.price span {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  font-weight: 400;
+  line-height: var(--lh-base);
+  letter-spacing: var(--ls-base);
+}
+.price-card li {
+  list-style: none;
+  padding: var(--space-8) 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.cta {
+  background: var(--primary);
+  color: var(--neutral-50);
+  text-align: center;
+  padding: var(--space-section) var(--space-16);
+}
+.cta h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  margin-bottom: var(--space-16);
+  line-height: var(--lh-4xl);
+  letter-spacing: var(--ls-4xl);
+}
+.cta p {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-32);
+}
+footer {
+  background: var(--inverse);
+  color: var(--text-muted);
+  padding: var(--space-48) var(--space-16) var(--space-24);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+footer a {
+  color: var(--neutral-200);
+  margin: 0 var(--space-12);
+  text-decoration: none;
+}
+.float {
+
+}
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@media(max-width:768px) {
+  nav ul {
+    display: none;
+  }
+  .hero h1 {
+    font-size: var(--text-5xl);
+    line-height: var(--lh-5xl);
+    letter-spacing: var(--ls-5xl);
+  }
+  .grid,.stats {
+    grid-template-columns: 1fr;
+  }
+  .section-title {
+    font-size: var(--text-4xl);
+    line-height: var(--lh-4xl);
+    letter-spacing: var(--ls-4xl);
+  }
+}
+</style><style id="unslop-tokens">
+/* Design tokens. Change a value here and the whole site follows. Mood: modern, brand: #0b6e4f */
+:root {
+  --font-heading: "Hanken Grotesk", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --weight-heading: 700;
+  --weight-strong: 600;
+  --text-xs: 0.8125rem;
+  --lh-xs: 1.45;
+  --ls-xs: 0;
+  --text-sm: clamp(0.9063rem, 0.8946rem + 0.048vw, 0.9375rem);
+  --lh-sm: 1.5;
+  --ls-sm: 0;
+  --text-base: clamp(1rem, 0.9768rem + 0.095vw, 1.0625rem);
+  --lh-base: 1.6;
+  --ls-base: 0;
+  --text-lg: clamp(1.125rem, 1.0925rem + 0.133vw, 1.2125rem);
+  --lh-lg: 1.5;
+  --ls-lg: 0;
+  --text-xl: clamp(1.1875rem, 1.1295rem + 0.238vw, 1.3438rem);
+  --lh-xl: 1.35;
+  --ls-xl: -0.01em;
+  --text-2xl: clamp(1.4375rem, 1.3562rem + 0.333vw, 1.6563rem);
+  --lh-2xl: 1.25;
+  --ls-2xl: -0.015em;
+  --text-3xl: clamp(1.7188rem, 1.5911rem + 0.524vw, 2.0625rem);
+  --lh-3xl: 1.18;
+  --ls-3xl: -0.02em;
+  --text-4xl: clamp(2.0625rem, 1.8652rem + 0.81vw, 2.5938rem);
+  --lh-4xl: 1.1;
+  --ls-4xl: -0.025em;
+  --text-5xl: clamp(2.5rem, 2.2214rem + 1.143vw, 3.25rem);
+  --lh-5xl: 1.05;
+  --ls-5xl: -0.0287em;
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+  --space-128: 8rem;
+  --space-section: clamp(3.5rem, 2.2rem + 5.2vw, 7rem);
+  --container: 72rem;
+  --measure: 66ch;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --shadow-1: 0 1px 2px rgb(20 27 24 / .08);
+  --shadow-2: 0 2px 4px rgb(20 27 24 / .06), 0 12px 28px rgb(20 27 24 / .1);
+  --brand-50: #f1faf6;
+  --brand-100: #e1f4ea;
+  --brand-200: #c4e8d7;
+  --brand-300: #a1d7be;
+  --brand-400: #73bd9d;
+  --brand-500: #4ca07f;
+  --brand-600: #2e8564;
+  --brand-700: #136b4d;
+  --brand-800: #05523a;
+  --brand-900: #003b28;
+  --brand-950: #002014;
+  --neutral-50: #f1faf6;
+  --neutral-100: #e8f1ec;
+  --neutral-200: #d7e1dc;
+  --neutral-300: #c2cbc7;
+  --neutral-400: #a4ada9;
+  --neutral-500: #87908c;
+  --neutral-600: #6d7571;
+  --neutral-700: #555d59;
+  --neutral-800: #3f4743;
+  --neutral-900: #2b322f;
+  --neutral-950: #141b18;
+  --bg: #f1faf6;
+  --surface: #ffffff;
+  --surface-2: #e8f1ec;
+  --text: #141b18;
+  --text-muted: #555d59;
+  --border: #d7e1dc;
+  --border-strong: #87908c;
+  --primary: #0b6e4f;
+  --primary-hover: #06583e;
+  --on-primary: #ffffff;
+  --primary-soft: #e1f4ea;
+  --on-primary-soft: #05523a;
+  --link: #0b6e4f;
+  --accent: #a1d7be;
+  --on-accent: #141b18;
+  --inverse: #002014;
+  --on-inverse: #f1faf6;
+  --success: #1a7441;
+  --warning: #8f5a00;
+  --danger: #b3261e;
+}
+/* Dark theme: add data-theme="dark" to <html> */
+[data-theme="dark"] {
+  --bg: #0a100d;
+  --surface: #141b18;
+  --surface-2: #202925;
+  --text: #e8f1ec;
+  --text-muted: #a4ada9;
+  --border: #303734;
+  --border-strong: #87908c;
+  --primary: #64b895;
+  --primary-hover: #77cba8;
+  --on-primary: #141b18;
+  --primary-soft: #003b28;
+  --on-primary-soft: #e1f4ea;
+  --link: #64b895;
+  --accent: #a1d7be;
+  --on-accent: #141b18;
+  --inverse: #e8f1ec;
+  --on-inverse: #141b18;
+  --success: #6fce94;
+  --warning: #e9b44c;
+  --danger: #ff9a91;
+}
+
+/* Contrast and size repairs, measured on the finished page */
+:where(html) body > section.hero > span.badge.float { background: transparent; color: var(--neutral-50); opacity: 1; }
+:where(html) section.hero > div.actions > a.btn.btn-ghost { background: transparent; color: var(--neutral-50); opacity: 1; }
+:where(html) #contact > div.container > a.btn.btn-ghost { background: transparent; color: var(--neutral-50); opacity: 1; }
+:where(html) body > footer > p { color: var(--neutral-50); opacity: 1; }
+:where(html) section.hero > div.actions > a.btn.btn-primary { background: var(--surface); color: var(--primary); opacity: 1; }
+</style>
+<style id="layout">
+/* Layout pass: what a script cannot decide. Uses the tokens above, adds no new values. */
+nav { box-shadow: none; border-bottom: 1px solid var(--border); padding-inline: max(var(--space-24), calc((100vw - 1200px) / 2 + 20px)); }
+.hero { background: var(--bg); color: var(--text); text-align: left; padding-block: var(--space-96); }
+.hero-in { display: grid; grid-template-columns: 1fr 1.05fr; gap: var(--space-64); align-items: center; }
+.hero .hero-in .badge { color: var(--link); padding: 0; text-transform: none; letter-spacing: 0; font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-16); }
+.hero h1 { font-size: var(--text-5xl); line-height: var(--lh-5xl); letter-spacing: var(--ls-5xl); }
+.hero p { margin-inline: 0; color: var(--text-muted); opacity: 1; } .hero .actions { justify-content: flex-start; }
+.hero .hero-in .actions .btn-primary { background: var(--primary); color: var(--on-primary); } .hero .hero-in .actions .btn-ghost { color: var(--link); border-color: var(--border-strong); }
+.rota { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); padding: var(--space-24); font-size: var(--text-sm); }
+.rota-row { display: grid; grid-template-columns: 3.6rem repeat(5, 1fr); gap: var(--space-8); align-items: center; padding-block: var(--space-4); } .rota-head { color: var(--text-muted); text-align: center; }
+.rota i { font-style: normal; text-align: center; padding: var(--space-12) 0; border-radius: var(--radius-sm); background: var(--primary-soft); color: var(--on-primary-soft); } .rota .off { background: var(--surface-2); color: var(--text-muted); } .rota .swap { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+.stats { text-align: left; padding-block: var(--space-48); } .stats > div { border-top: 2px solid var(--text); padding-top: var(--space-12); } .stat-number { color: var(--text); font-weight: var(--weight-heading); font-variant-numeric: tabular-nums; }
+.section-title, .section-sub { text-align: left; margin-inline: 0; } .section-sub { margin-bottom: var(--space-48); }
+.features .grid { grid-template-columns: 1.35fr 1fr; gap: var(--space-24); } .features .card { box-shadow: none; } .features .card:first-child { grid-row: span 2; background: var(--primary); color: var(--on-primary); border-color: var(--primary); display: flex; flex-direction: column; justify-content: flex-end; padding: var(--space-48); }
+.features .card:first-child .icon { background: var(--on-primary); color: var(--primary); margin-bottom: auto; } .features .card:first-child h3 { font-size: var(--text-3xl); line-height: var(--lh-3xl); } .features .card:first-child p { color: var(--on-primary); font-size: var(--text-lg); }
+.price-card { text-align: left; display: flex; flex-direction: column; } .price-card h3 { font-size: var(--text-xl); } .price-card ul { margin-bottom: var(--space-24); } .price-card li { border-top: 1px solid var(--border); } .price-card .btn { margin-top: auto; text-align: center; } .price-card.popular { box-shadow: none; }
+.price-card:not(.popular) .btn { background: transparent; color: var(--link); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.cta { background: var(--inverse); text-align: left; } .cta .btn.btn-ghost { background: var(--surface); color: var(--text); } footer { background: var(--inverse); text-align: left; border-top: 1px solid var(--neutral-800); } footer p { max-width: 1160px; margin-inline: auto; } footer a { margin: 0 var(--space-24) 0 0; }
+@media (max-width: 900px) { nav, .stats, footer { padding-inline: var(--space-32); } .hero-in, .features .grid { grid-template-columns: 1fr; gap: var(--space-32); } .hero { padding-block: var(--space-48); } .rota { padding: var(--space-12); } .rota-row { grid-template-columns: 2.8rem repeat(5, 1fr); gap: var(--space-4); } .features .card:first-child { padding: var(--space-32); min-height: 20rem; } .stats { gap: var(--space-24); } }
+</style>
+</head><body>
+<nav><div class="logo">FlowDesk</div><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li></ul><a class="btn btn-primary" href="#contact" style="padding:var(--space-8) var(--space-24);font-size:var(--text-sm)">Start free</a></nav>
+<section class="hero"><div class="container hero-in"><div><span class="badge">New: shift swaps</span><h1>Plan your team's week in ten minutes</h1><p>FlowDesk puts shifts, leave and swaps on one calendar, so nobody has to scroll through a chat to find out when they work.</p><div class="actions"><a class="btn btn-primary" href="#contact">Start free</a><a class="btn btn-ghost" href="#features">See how it works</a></div></div><div class="rota" role="img" aria-label="Example week plan: three people, five days, one swap waiting for approval"><div class="rota-row rota-head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div class="rota-row"><b>Sara</b><i>9–5</i><i>9–5</i><i class="off">Leave</i><i>9–5</i><i>9–5</i></div><div class="rota-row"><b>Omar</b><i>12–8</i><i>12–8</i><i>12–8</i><i class="off">Off</i><i class="swap">Swap?</i></div><div class="rota-row"><b>Lena</b><i class="off">Off</i><i>9–5</i><i>9–5</i><i>12–8</i><i>12–8</i></div></div></div></section>
+<section class="stats container"><div><div class="stat-number">10 min</div><div class="stat-label">to plan a week</div></div><div><div class="stat-number">1</div><div class="stat-label">calendar for everyone</div></div><div><div class="stat-number">0</div><div class="stat-label">spreadsheets to merge</div></div></section>
+<section class="features" id="features"><div class="container"><h2 class="section-title">What your team gets</h2><p class="section-sub">Three things that used to live in three places: the rota, the leave requests and the messages about who can cover Friday.</p><div class="grid">
+<div class="card"><div class="icon"><svg class="u-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Drag and drop rota</h3><p>Move a shift and the person gets a message. Clashes with leave turn red before you publish the week.</p></div>
+<div class="card"><div class="icon"><svg class="u-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></div><h3>Swap requests</h3><p>Staff offer a shift, a colleague takes it, you approve it. The calendar updates itself.</p></div>
+<div class="card"><div class="icon"><svg class="u-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M9 16v-5M13 16V8M17 16v-3"/></svg></div><h3>Hours for payroll</h3><p>Export the hours worked per person as a spreadsheet at the end of the month.</p></div></div></div></section>
+<section class="pricing" id="pricing"><div class="container"><h2 class="section-title">Simple pricing</h2><p class="section-sub">Pay per location, not per person. Cancel in the settings page whenever you want.</p><div class="grid">
+<div class="price-card"><h3>Starter</h3><div class="price">$0<span>/month</span></div><ul><li>1 location</li><li>Up to 8 people</li><li>Email support</li></ul><a class="btn btn-primary" href="#contact">Choose Starter</a></div>
+<div class="price-card popular"><h3>Team</h3><div class="price">$19<span>/month</span></div><ul><li>3 locations</li><li>Unlimited people</li><li>Payroll export</li></ul><a class="btn btn-primary" href="#contact">Choose Team</a></div>
+<div class="price-card"><h3>Chain</h3><div class="price">$59<span>/month</span></div><ul><li>10 locations</li><li>Unlimited people</li><li>Phone support</li></ul><a class="btn btn-primary" href="#contact">Choose Chain</a></div></div></div></section>
+<section class="cta" id="contact"><div class="container"><h2>Plan next week now</h2><p>Free for one location. No card needed.</p><a class="btn btn-ghost" href="#contact">Create an account</a></div></section>
+<footer><p style="margin-bottom:var(--space-16)"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></p><p>© 2027 FlowDesk. A made-up product for this example.</p></footer>
+</body></html>
